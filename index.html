@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="quiz.css" />
+<title>HACKATHON QCM — TECHNOVORE 2026</title>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+<div class="corner tl">TECHNOVORE::2026//ESATIC×C2E</div>
+<div class="corner br">AUTO_PASS::18s//100Q</div>
+
+<div class="container">
+
+
+  <div id="start-screen" class="screen active">
+    <div class="glitch-title">TECHNOVORE</div>
+    <div class="subtitle-main">HACKATHON 2026 — PRÉSÉLECTION</div>
+    <div class="subtitle-sub">ESATIC × C2E &nbsp;|&nbsp; QCM D'ENTRAÎNEMENT NIVEAU 2</div>
+
+    <div class="info-grid">
+      <div class="info-card"><div class="num">100</div><div class="label">QUESTIONS</div></div>
+      <div class="info-card"><div class="num">30'</div><div class="label">DURÉE TOTALE</div></div>
+      <div class="info-card"><div class="num">15"</div><div class="label">PAR QUESTION</div></div>
+      <div class="info-card"><div class="num">4</div><div class="label">THÈMES</div></div>
+    </div>
+
+    <div class="themes-grid">
+      <div class="theme-pill">⚙️ MICROSERVICES & ARCHITECTURE</div>
+      <div class="theme-pill">🧠 IA & MACHINE LEARNING</div>
+      <div class="theme-pill">📡 RÉSEAUX, IoT & PROTOCOLES</div>
+      <div class="theme-pill">☁️ CLOUD, DEVOPS & WEB</div>
+    </div>
+
+    <button class="start-btn" onclick="startQuiz()">[ LANCER_SESSION ]</button>
+  </div>
+
+
+  <div id="quiz-screen" class="screen">
+   
+    <div class="global-chrono">
+      <span class="chrono-label">CHRONO</span>
+      <span class="chrono-time" id="global-chrono">30:00</span>
+      <div class="chrono-bar-bg"><div class="chrono-bar" id="chrono-bar" style="width:100%"></div></div>
+      <span class="chrono-label" id="chrono-elapsed">00:00</span>
+    </div>
+    <div class="hud">
+      <div class="hud-left">Q_<span id="q-num">001</span>/<span id="q-total">100</span></div>
+      <div class="hud-center" id="cat-display">—</div>
+      <div class="hud-right">SCORE: <span id="score-val">0</span></div>
+    </div>
+    <div class="timer-wrap">
+      <div class="timer-bar-bg"><div class="timer-bar" id="timer-bar"></div></div>
+      <div class="timer-text" id="timer-text">15</div>
+    </div>
+    <div class="progress-bar-bg"><div class="progress-bar" id="progress-bar"></div></div>
+
+    <div class="question-card" id="question-card" data-num="">
+      <div class="category-tag" id="q-category">—</div>
+      <div class="question-text" id="q-text"></div>
+      <div class="options" id="options-grid"></div>
+      <div class="autonext-wrap" id="autonext-wrap" style="display:none;">
+        <div class="autonext-bar-bg"><div class="autonext-bar" id="autonext-bar"></div></div>
+        <div class="autonext-label">PASSAGE AUTO<span class="blink">_</span></div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="result-screen" class="screen">
+    <div class="result-header">
+      <div class="result-title" id="result-title">SESSION TERMINÉE</div>
+      <div class="score-label">SCORE FINAL</div>
+      <div class="score-big" id="final-score">0%</div>
+      <div class="grade-msg" id="grade-msg"></div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-num g" id="r-correct">0</div><div class="stat-lbl">✓ CORRECTS</div></div>
+      <div class="stat-box"><div class="stat-num r" id="r-wrong">0</div><div class="stat-lbl">✗ ERREURS</div></div>
+      <div class="stat-box"><div class="stat-num w" id="r-skipped">0</div><div class="stat-lbl">⏱ PASSÉS</div></div>
+    </div>
+    <div style="text-align:center;margin:-6px 0 18px;font-family:'Orbitron',monospace;font-size:13px;color:var(--neon-dim);letter-spacing:3px;">
+      TEMPS TOTAL : <span id="r-time" style="color:var(--neon);text-shadow:0 0 10px var(--neon);">—</span>
+    </div>
+
+    <div class="section-title">// RÉSULTATS PAR THÈME</div>
+    <div id="cat-stats"></div>
+
+    <div>
+      <div class="section-title red" id="title-wrong">// ERREURS — 0</div>
+      <button class="toggle-btn" onclick="toggle('list-wrong')">[ AFFICHER / MASQUER ]</button>
+      <div id="list-wrong"></div>
+    </div>
+
+    <div>
+      <div class="section-title yellow" id="title-skipped">// PASSÉES — 0</div>
+      <button class="toggle-btn" onclick="toggle('list-skipped')">[ AFFICHER / MASQUER ]</button>
+      <div id="list-skipped"></div>
+    </div>
+
+    <div>
+      <div class="section-title green" id="title-correct">// RÉUSSIES — 0</div>
+      <button class="toggle-btn" onclick="toggle('list-correct')">[ AFFICHER / MASQUER ]</button>
+      <div id="list-correct" style="display:none"></div>
+    </div>
+
+    <button class="restart-btn" onclick="restartQuiz()">[ RECOMMENCER ]</button>
+  </div>
+
+</div>
+
+<script src="quiz.js"></script>
+</body>
+</html>
